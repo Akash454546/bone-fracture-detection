@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Detection Result</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 32px 40px 24px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(44, 62, 80, 0.12);
+            text-align: center;
+        }
+        h2 {
+            color: #2980b9;
+            margin-bottom: 18px;
+        }
+        img {
+            margin-bottom: 18px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(44,62,80,0.10);
+            border: 1px solid #eee;
+        }
+        h3 {
+            color: #21618c;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        .result {
+            font-size: 18px;
+            color: #444;
+            margin-bottom: 10px;
+        }
+        a {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 10px 22px;
+            background: #2980b9;
+            color: #fff;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: background 0.2s;
+        }
+        a:hover {
+            background: #21618c;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 24px;
+            color: #888;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Prediction Result</h2>
+        <img src="{{ image_path }}" alt="Uploaded X-ray" width="300">
+        <div class="result">
+            <h3>Result: {{ prediction }}</h3>
+            {% if prediction == "Fractured Bone" %}
+                <span style="color: #c0392b; font-weight: bold;">Possible fracture detected. Please consult a specialist.</span>
+            {% else %}
+                <span style="color: #27ae60; font-weight: bold;">No fracture detected. Image appears normal.</span>
+            {% endif %}
+        </div>
+        <a href="/">&#8592; Go Back</a>
+    </div>
+    <div class="footer">
+        &copy; 2025 Bone Fracture Detection | Powered by Deep Learning
+    </div>
+</body>
+</html>

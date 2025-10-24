@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bone Fracture Detection</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 32px 40px 24px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(44, 62, 80, 0.12);
+        }
+        h1 {
+            color: #2980b9;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .info {
+            color: #444;
+            font-size: 16px;
+            margin-bottom: 28px;
+            text-align: center;
+            line-height: 1.6;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        input[type="file"] {
+            margin-bottom: 18px;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            width: 100%;
+        }
+        button {
+            background: #2980b9;
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #21618c;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 24px;
+            color: #888;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bone Fracture Detection</h1>
+        <div class="info">
+            <strong>About:</strong> This web application uses advanced deep learning technology (ResNet50 + transfer learning) to help detect bone fractures from X-ray images.<br>
+            Simply upload an X-ray image below and get an instant prediction.<br>
+            <br>
+            <em>Empowering radiologists and doctors to make faster, more accurate diagnoses.</em>
+        </div>
+        <form action="/predict" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" accept="image/*" required>
+            <button type="submit">Upload & Detect</button>
+        </form>
+    </div>
+    <div class="footer">
+        &copy; 2025 Bone Fracture Detection | Powered by Deep Learning
+    </div>
+</body>
+</html>
